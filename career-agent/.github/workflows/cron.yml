@@ -1,0 +1,28 @@
+name: Proactive Digest & Queue Drain
+
+on:
+  schedule:
+    - cron: "30 */6 * * *"
+  workflow_dispatch:
+
+jobs:
+  drain-jobs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Warm up service (/healthz)
+        env:
+          CAREER_AGENT_URL: ${{ secrets.CAREER_AGENT_URL }}
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --retry 4 --retry-delay 10 --max-time 60 \
+            "${CAREER_AGENT_URL%/}/healthz"
+
+      - name: Trigger POST /internal/jobs/drain
+        env:
+          CAREER_AGENT_URL: ${{ secrets.CAREER_AGENT_URL }}
+          SERVICE_API_KEY: ${{ secrets.SERVICE_API_KEY }}
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --max-time 180 \
+            -X POST "${CAREER_AGENT_URL%/}/internal/jobs/drain" \
+            -H "Authorization: Bearer ${SERVICE_API_KEY}"

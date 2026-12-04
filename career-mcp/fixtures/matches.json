@@ -1,0 +1,36 @@
+{
+  "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1": {
+    "user_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1",
+    "sent_matches": [
+      {
+        "job_id": "22222222-2222-4222-8222-222222222201",
+        "rank": 1,
+        "job_snapshot": {
+          "title": "Senior Backend Engineer - Search",
+          "company_name": "VectorScale",
+          "url": "https://jobs.vectorscale.test/search-1",
+          "workplace_type": "remote",
+          "salary_max_usd": 220000
+        }
+      }
+    ],
+    "match_feedback": []
+  },
+  "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb2": {
+    "user_id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb2",
+    "sent_matches": [
+      {
+        "job_id": "22222222-2222-4222-8222-222222222203",
+        "rank": 1,
+        "job_snapshot": {
+          "title": "Senior Frontend Engineer",
+          "company_name": "DesignFlow",
+          "url": "https://jobs.designflow.test/fe-3",
+          "workplace_type": "hybrid",
+          "salary_max_usd": 165000
+        }
+      }
+    ],
+    "match_feedback": []
+  }
+}

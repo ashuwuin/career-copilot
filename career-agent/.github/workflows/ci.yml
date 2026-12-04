@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-type-evals:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v4
+        with:
+          enable-cache: true
+
+      - name: Set up Python 3.12
+        run: uv python install 3.12
+
+      - name: Install dependencies
+        run: uv sync --dev
+
+      - name: Lint with ruff
+        run: uv run ruff check .
+
+      - name: Type-check with mypy
+        run: uv run mypy career_agent
+
+      - name: Run Tier-1 Deterministic Evals ($0, standalone)
+        env:
+          SEARCH_BACKEND: fixture
+          STORAGE_BACKEND: memory
+          SERVICE_API_KEY: ci-agent-key
+        run: uv run pytest -v
+
+  docker-build:
+    runs-on: ubuntu-latest
+    needs: lint-type-evals
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build --no-cache -t career-agent:ci .

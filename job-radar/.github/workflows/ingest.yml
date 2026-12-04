@@ -1,0 +1,37 @@
+name: Scheduled ATS Ingest
+
+on:
+  schedule:
+    # Run every 6 hours (00:15, 06:15, 12:15, 18:15 UTC)
+    - cron: "15 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      enrich:
+        description: "Run LLM/embedding enrichment on new or changed jobs"
+        type: boolean
+        default: true
+
+jobs:
+  trigger-ingest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Warm up service (/healthz)
+        env:
+          JOB_RADAR_URL: ${{ secrets.JOB_RADAR_URL }}
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --retry 4 --retry-delay 10 --max-time 60 \
+            "${JOB_RADAR_URL%/}/healthz"
+
+      - name: Trigger POST /v1/ingest/run
+        env:
+          JOB_RADAR_URL: ${{ secrets.JOB_RADAR_URL }}
+          SERVICE_API_KEY: ${{ secrets.SERVICE_API_KEY }}
+          ENRICH: ${{ inputs.enrich || 'true' }}
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --max-time 300 \
+            -X POST "${JOB_RADAR_URL%/}/v1/ingest/run" \
+            -H "Authorization: Bearer ${SERVICE_API_KEY}" \
+            -H "Content-Type: application/json" \
+            -d "{\"enrich\": ${ENRICH}}"

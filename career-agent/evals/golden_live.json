@@ -1,0 +1,32 @@
+[
+  {
+    "id": "golden_01_compound_resume_pref_search",
+    "message": "Here's my updated resume, also no fintech roles and show me matches",
+    "expected_intents": ["UPLOAD_RESUME", "UPDATE_PREFERENCE", "ASK_FOR_MATCHES"],
+    "forbidden_industries": ["fintech"]
+  },
+  {
+    "id": "golden_02_set_add_location",
+    "message": "open to Bengaluru too",
+    "expected_intents": ["UPDATE_PREFERENCE"],
+    "expected_location_added": "bengaluru_in"
+  },
+  {
+    "id": "golden_03_retract_exclusion",
+    "message": "fintech is fine now",
+    "expected_intents": ["UPDATE_PREFERENCE"],
+    "expected_industry_removed": "fintech"
+  },
+  {
+    "id": "golden_04_ambiguous_feedback_clarify",
+    "message": "skip that",
+    "expected_clarify": true
+  },
+  {
+    "id": "golden_05_salary_and_ic_dealbreaker",
+    "message": "min salary $170k, no management, no crypto, show me matches",
+    "expected_intents": ["UPDATE_PREFERENCE", "ASK_FOR_MATCHES"],
+    "min_salary_usd": 170000,
+    "forbidden_industries": ["crypto"]
+  }
+]

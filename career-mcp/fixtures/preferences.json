@@ -1,0 +1,44 @@
+{
+  "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1": {
+    "user_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1",
+    "active": {
+      "scalar": {
+        "workplace_mode": "remote_only",
+        "min_salary_usd": 170000
+      },
+      "set": {
+        "allowed_location": ["remote_us"],
+        "excluded_industry": ["crypto", "fintech"],
+        "excluded_company": ["bigcorp"]
+      }
+    },
+    "dealbreakers": {
+      "workplace_types": ["remote"],
+      "locations": ["remote_us"],
+      "min_salary_usd": 170000,
+      "include_undisclosed_salary": false,
+      "excluded_industries": ["crypto", "fintech"],
+      "excluded_companies": ["bigcorp"]
+    }
+  },
+  "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb2": {
+    "user_id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb2",
+    "active": {
+      "scalar": {
+        "workplace_mode": "remote_or_hybrid",
+        "min_salary_usd": 130000
+      },
+      "set": {
+        "allowed_location": ["bengaluru_in", "remote_in"],
+        "excluded_industry": ["gambling"]
+      }
+    },
+    "dealbreakers": {
+      "workplace_types": ["remote", "hybrid"],
+      "locations": ["bengaluru_in", "remote_in"],
+      "min_salary_usd": 130000,
+      "include_undisclosed_salary": false,
+      "excluded_industries": ["gambling"]
+    }
+  }
+}

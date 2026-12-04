@@ -1,0 +1,16 @@
+services:
+  mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: career-mcp-gateway
+    environment:
+      MCP_BACKEND: ${MCP_BACKEND:-fixture}
+      JOB_RADAR_URL: ${JOB_RADAR_URL:-http://host.docker.internal:8000}
+      JOB_RADAR_API_KEY: ${JOB_RADAR_API_KEY:-dev-local-key}
+      CAREER_AGENT_URL: ${CAREER_AGENT_URL:-http://host.docker.internal:8001}
+      CAREER_AGENT_API_KEY: ${CAREER_AGENT_API_KEY:-dev-agent-key}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      PORT: 8002
+    ports:
+      - "${MCP_PORT:-8002}:8002"

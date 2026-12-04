@@ -1,0 +1,118 @@
+{
+  "tokens": {
+    "pat_alice_demo": {
+      "user_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1",
+      "scopes": ["read", "write"]
+    },
+    "pat_bob_demo": {
+      "user_id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb2",
+      "scopes": ["read", "write"]
+    }
+  },
+  "profiles": {
+    "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1": {
+      "user_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1",
+      "version": 2,
+      "structured_json": {
+        "summary": "Backend engineer focused on Python 3.12, PostgreSQL, and hybrid search.",
+        "experiences": [
+          {
+            "id": "exp_0",
+            "company": "Acme Cloud",
+            "title": "Senior Backend Engineer",
+            "start_date": "2022-03",
+            "end_date": "present",
+            "bullets": [
+              {
+                "fact_id": "exp_0.b_0",
+                "text": "Cut p99 search latency by 42% using Postgres partial indexes."
+              },
+              {
+                "fact_id": "exp_0.b_1",
+                "text": "Built async FastAPI services handling 2,500 req/s in Python 3.12."
+              }
+            ]
+          }
+        ],
+        "projects": [
+          {
+            "id": "proj_0",
+            "name": "Vector Ranker",
+            "bullets": [
+              {
+                "fact_id": "proj_0.b_0",
+                "text": "Implemented hybrid RRF search with pgvector and PostgreSQL."
+              }
+            ]
+          }
+        ],
+        "education": [
+          {
+            "fact_id": "edu_0",
+            "institution": "State University",
+            "degree": "B.S. CS",
+            "dates": "2016-2020"
+          }
+        ],
+        "fact_ledger": {
+          "fact_by_id": {
+            "exp_0.b_0": "Cut p99 search latency by 42% using Postgres partial indexes.",
+            "exp_0.b_1": "Built async FastAPI services handling 2,500 req/s in Python 3.12.",
+            "proj_0.b_0": "Implemented hybrid RRF search with pgvector and PostgreSQL.",
+            "edu_0": "B.S. CS, State University (2016-2020)"
+          },
+          "entities": [
+            "Acme Cloud",
+            "Senior Backend Engineer",
+            "Vector Ranker",
+            "State University",
+            "2022-03",
+            "2016-2020"
+          ],
+          "skills": ["Python", "PostgreSQL", "Postgres", "pgvector", "FastAPI", "SQL"],
+          "metrics": ["42%", "p99", "2,500", "3.12"]
+        }
+      }
+    },
+    "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb2": {
+      "user_id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb2",
+      "version": 1,
+      "structured_json": {
+        "summary": "Frontend engineer focused on TypeScript and React design systems.",
+        "experiences": [
+          {
+            "id": "exp_0",
+            "company": "PixelWorks",
+            "title": "Frontend Engineer",
+            "start_date": "2023-01",
+            "end_date": "present",
+            "bullets": [
+              {
+                "fact_id": "exp_0.b_0",
+                "text": "Reduced bundle size by 30% across 12 React micro-frontends."
+              }
+            ]
+          }
+        ],
+        "projects": [],
+        "education": [
+          {
+            "fact_id": "edu_0",
+            "institution": "Metro Tech",
+            "degree": "B.Tech IT",
+            "dates": "2018-2022"
+          }
+        ],
+        "fact_ledger": {
+          "fact_by_id": {
+            "exp_0.b_0": "Reduced bundle size by 30% across 12 React micro-frontends.",
+            "edu_0": "B.Tech IT, Metro Tech (2018-2022)"
+          },
+          "entities": ["PixelWorks", "Frontend Engineer", "Metro Tech", "2023-01", "2018-2022"],
+          "skills": ["TypeScript", "React", "JavaScript"],
+          "metrics": ["30%", "12"]
+        }
+      }
+    }
+  }
+}
